@@ -1,0 +1,136 @@
+section {
+  padding: 80px 0 120px;
+  scroll-margin-top: 0;
+}
+section:first-child {
+  padding-top: 38px;
+}
+#home {
+  padding: 38px 0 105px;
+  container-type: inline-size;
+}
+.hero {
+  height: 40cqw;
+  min-height: 440px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+}
+.wing {
+  position: relative;
+  width: 36%;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: start;
+  padding: 3.4cqw 2.9cqw;
+}
+.wing:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--panel);
+  border-radius: 2cqw;
+  clip-path: url(#left);
+}
+.right:before {
+  background: var(--accent);
+  clip-path: url(#right);
+}
+.right {
+  color: var(--on);
+  padding-left: 6.5cqw;
+  padding-right: 2cqw;
+}
+.wing small,
+.experiment small {
+  text-transform: uppercase;
+  font-size: clamp(14px, 1.28cqw, 20px);
+  letter-spacing: 0.035em;
+  font-weight: 650;
+}
+.left small {
+  color: var(--accent);
+}
+h1 {
+  font-size: 6.32cqw;
+  letter-spacing: -0.047em;
+}
+.light h1 {
+  font-weight: 550;
+  font-size: 5.5cqw;
+}
+.wing p {
+  color: inherit;
+  margin: 0;
+  font-size: clamp(17px, 1.55cqw, 25px);
+  max-width: 23cqw;
+}
+.right p {
+  max-width: 25cqw;
+}
+.right h2 {
+  font: 500 4.6cqw/0.95 DM;
+  letter-spacing: -0.075em;
+}
+.right em {
+  display: block;
+  font: italic 5.12cqw/0.91 IS;
+  letter-spacing: -0.025em;
+}
+.portrait {
+  position: absolute;
+  height: 106%;
+  width: 46%;
+  left: 27%;
+  bottom: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
+.proof {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 1%;
+  align-items: center;
+  margin-top: 6cqw;
+}
+.proof h3 {
+  font-size: clamp(32px, 3.55cqw, 60px);
+}
+.proof p {
+  font-size: clamp(17px, 1.55cqw, 24px);
+  margin: 10px 0 22px;
+}
+.chips,
+.controls,
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#example a,
+#matches a {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 2.4cqw;
+  animation: enter 0.35s ease-out;
+}
+#example img,
+#matches img,
+.lead img,
+.track img,
+dialog img,
+#float img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 21px;
+}
+#example img {
+  height: 16cqw;
+  min-height: 175px;
+}

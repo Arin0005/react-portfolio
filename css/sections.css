@@ -1,0 +1,240 @@
+article,
+.db {
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  border-top: 1px solid var(--line);
+  padding: 34px 0;
+  gap: 3%;
+}
+article h4 {
+  margin-top: 14px;
+}
+article p {
+  margin-bottom: 10px;
+}
+article .pill {
+  margin-top: 16px;
+}
+article:first-of-type {
+  margin-top: 48px;
+}
+#education article {
+  border: 0;
+  border-left: 2px solid var(--accent);
+  padding: 0 0 65px 42px;
+  position: relative;
+  margin-left: 12px;
+}
+#education article:before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+#education article:last-child {
+  padding-bottom: 0;
+}
+.controls {
+  justify-content: end;
+  margin-bottom: 18px;
+}
+.track {
+  overflow: auto;
+  display: flex;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 15px;
+  scrollbar-color: var(--accent) transparent;
+}
+.track button {
+  flex: none;
+  padding: 0 22px 0 0;
+  width: min(440px, 85vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  text-align: left;
+  scroll-snap-align: start;
+  align-items: stretch;
+}
+.track button:nth-child(even) {
+  flex-direction: column-reverse;
+}
+.track i {
+  height: 64px;
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    transparent 49.8%,
+    var(--accent) 49.8% 50.2%,
+    transparent 50.2%
+  );
+}
+.track i:before,
+.track i:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  width: calc(100% + 22px);
+  background: var(--accent);
+}
+.track i:after {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.placeholder,
+.event,
+.track img,
+.experiment {
+  height: 255px;
+  border-radius: 24px;
+  background: var(--panel);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.track img {
+  padding: 0;
+}
+.placeholder {
+  align-items: center;
+}
+.placeholder svg {
+  width: 42px;
+  height: 42px;
+  color: var(--accent);
+}
+.event p {
+  margin: 0;
+}
+.event em {
+  font: italic 36px IS;
+  color: var(--accent);
+}
+.contact-note {
+  margin-top: 95px;
+  padding: 80px 0;
+  border-top: 1px solid var(--line);
+}
+.contact-note em {
+  color: var(--accent);
+}
+.contact-footer {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px max(8px, env(safe-area-inset-right))
+    calc(8px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.footer-email-short {
+  display: none;
+}
+.flow {
+  display: flex;
+  gap: 40px;
+  margin: 30px 0 42px;
+}
+.flow div,
+.db:nth-child(even) {
+  background: var(--panel);
+  border-radius: 16px;
+}
+.flow div {
+  flex: 1;
+  text-align: center;
+  padding: 30px 12px;
+  color: var(--accent);
+  position: relative;
+}
+.flow div + div:before {
+  content: "→";
+  position: absolute;
+  left: -30px;
+  top: calc(50% - 13px);
+}
+.db {
+  padding: 22px;
+  border: none;
+}
+.db code {
+  color: var(--accent);
+}
+[data-mode="developer"] h3 {
+  margin: 42px 0;
+  font: 500 34px DM;
+}
+[data-mode="developer"] section {
+  padding-block: 42px;
+}
+meter {
+  display: block;
+  width: 100%;
+  height: 30px;
+  margin: 8px 0 20px;
+}
+meter::-webkit-meter-optimum-value {
+  background: var(--accent);
+}
+meter:first-of-type::-webkit-meter-optimum-value {
+  background: var(--muted);
+}
+.experiment {
+  height: auto;
+  min-height: 355px;
+  margin: 50px 0;
+  padding: 5%;
+  background:
+    radial-gradient(var(--accent) 1px, transparent 2px) right/18px 18px,
+    var(--panel);
+  position: relative;
+  isolation: isolate;
+}
+.experiment:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, var(--panel) 62%, transparent);
+  z-index: -1;
+  border-radius: inherit;
+}
+.experiment p {
+  max-width: 52%;
+}
+#lab .chips {
+  margin-top: 28px;
+}
+.bar {
+  justify-content: space-between;
+  margin-bottom: 45px;
+}
+.study h2 {
+  margin-top: 18px;
+}
+.lead {
+  align-items: center;
+}
+.lead img {
+  height: 260px;
+}
+.study article {
+  margin: 0;
+  align-items: baseline;
+}
+.study article p {
+  margin: 0;
+}

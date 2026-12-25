@@ -1,0 +1,473 @@
+@media (max-width: 1150px) {
+  header {
+    gap: 4px;
+  }
+  nav a,
+  .pill,
+  .chips button {
+    font-size: 16px;
+    padding: 12px 15px;
+  }
+  .hero {
+    min-height: 388px;
+  }
+  .wing small {
+    font-size: 13px;
+  }
+  .right {
+    padding-left: 7cqw;
+  }
+  aside a {
+    padding: 11px;
+  }
+  .row small {
+    font-size: 16px;
+  }
+  .flow {
+    gap: 27px;
+  }
+  .flow div + div:before {
+    left: -22px;
+  }
+  .db {
+    grid-template-columns: 38% 1fr;
+  }
+  .split {
+    gap: 4%;
+  }
+}
+@media (max-width: 1000px) {
+  html {
+    --header-height: 74px;
+  }
+  aside,
+  header nav,
+  header .primary {
+    display: none;
+  }
+  .mobile {
+    display: inline-flex !important;
+  }
+  header {
+    padding: 0 4vw;
+    font-size: 16px;
+    justify-content: space-between;
+  }
+  #theme span {
+    display: none;
+  }
+  header button {
+    padding: 0 10px;
+  }
+  main {
+    margin: 0 5vw;
+  }
+  .hero {
+    min-height: 365px;
+  }
+  .wing p {
+    font-size: 16px;
+  }
+  .wing small {
+    font-size: 12px;
+  }
+  .proof {
+    grid-template-columns: 38% 1fr;
+  }
+  .proof .chips {
+    gap: 5px;
+  }
+  .proof p {
+    font-size: 16px;
+  }
+  .row small {
+    display: none;
+  }
+  .flow {
+    font-size: 16px;
+  }
+  .split {
+    grid-template-columns: 40% 1fr;
+  }
+  .db {
+    display: block;
+  }
+  .db code {
+    display: block;
+    margin-bottom: 8px;
+  }
+}
+@media (max-width: 759px) {
+  body {
+    font-size: 16px;
+  }
+  html {
+    --header-height: 66px;
+    scroll-padding-top: 72px;
+  }
+  .logo {
+    font-size: 28px;
+  }
+  .hero {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+  .wing {
+    display: contents;
+  }
+  .wing:before {
+    display: none;
+  }
+  .hero:before {
+    content: "";
+    grid-area: 3/1;
+    background: linear-gradient(100deg, var(--panel) 46%, var(--accent) 46%);
+    width: 94%;
+    height: 90%;
+    align-self: end;
+    border-radius: 22px;
+    clip-path: polygon(
+      0 0,
+      38% 0,
+      27% 100%,
+      71% 100%,
+      61% 0,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+  }
+  .wing small {
+    font-size: 14px;
+    grid-area: 1/1;
+  }
+  .right small {
+    display: none;
+  }
+  h1,
+  .light h1 {
+    font-size: clamp(48px, 14vw, 76px);
+    grid-area: 2/1;
+  }
+  .portrait {
+    position: static;
+    grid-area: 3/1;
+    width: 100%;
+    height: min(58vw, 310px);
+  }
+  .right h2,
+  .right em {
+    font: italic clamp(28px, 8.35vw, 46px) IS;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+    display: inline;
+  }
+  .right h2 {
+    grid-area: 4/1;
+  }
+  .wing p {
+    max-width: 100%;
+    grid-area: 5/1;
+    color: var(--muted);
+  }
+  .wing p br {
+    display: none;
+  }
+  .left p br {
+    display: inline;
+  }
+  .right p {
+    display: none;
+  }
+  .hero .pill {
+    grid-area: 6/1;
+    font-size: 15px;
+    margin-top: 8px;
+    padding: 12px;
+  }
+  .right .pill {
+    justify-self: start;
+    margin-left: 4%;
+    background: var(--accent);
+    color: var(--on);
+  }
+  .left .pill {
+    justify-self: end;
+    margin-right: 4%;
+    background: var(--panel);
+    color: var(--fg);
+  }
+  #home {
+    padding: 18px 0 50px;
+  }
+  .proof,
+  .split,
+  .lead,
+  article,
+  dialog article {
+    display: block;
+    margin-top: 42px;
+  }
+  .proof h3 {
+    font-size: 34px;
+  }
+  .proof p {
+    margin-bottom: 14px;
+  }
+  #example a {
+    display: block;
+    margin-top: 22px;
+  }
+  #example img {
+    height: 45vw;
+    margin-bottom: 12px;
+  }
+  #example strong,
+  strong,
+  small {
+    font-size: 16px;
+  }
+  .chips button,
+  .pill {
+    font-size: 16px;
+    padding: 10px 15px;
+  }
+  section {
+    padding: 55px 0;
+  }
+  h2 {
+    font-size: 48px;
+  }
+  h3 {
+    font-size: 32px;
+  }
+  h4 {
+    font-size: 21px;
+  }
+  p {
+    font-size: 17px;
+  }
+  .row span {
+    font-size: 27px;
+  }
+  .row a {
+    justify-content: start;
+    padding: 22px 0;
+  }
+  .row button {
+    padding: 12px;
+  }
+  .row a:hover span {
+    transform: none;
+  }
+  article,
+  dialog article {
+    margin-top: 0;
+    padding: 24px 0;
+  }
+  article h3 {
+    margin-top: 12px;
+  }
+  #matches {
+    margin-top: 42px;
+  }
+  #matches a {
+    gap: 14px;
+  }
+  #matches img {
+    aspect-ratio: 1;
+  }
+  .flow {
+    flex-direction: column;
+  }
+  .flow div {
+    padding: 15px;
+  }
+  .flow div + div:before {
+    content: "↓";
+    top: -25px;
+    left: 48%;
+  }
+  .experiment {
+    padding: 25px;
+    background: var(--panel);
+  }
+  .experiment p {
+    max-width: 100%;
+  }
+  .lead img {
+    height: 210px;
+    margin-bottom: 20px;
+  }
+  .bar .pill {
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+  dialog {
+    padding: 20px;
+  }
+  .track button {
+    width: 85vw;
+  }
+  .event,
+  .placeholder {
+    padding: 18px;
+  }
+  .controls {
+    justify-content: start;
+  }
+  .track i:before {
+    left: 0;
+  }
+  .study article h4 {
+    margin-bottom: 12px;
+  }
+  .contact-note {
+    margin-top: 48px;
+    padding: 48px 0;
+  }
+  .split .chips {
+    max-height: 230px;
+    overflow: auto;
+  }
+}
+@media (max-width: 480px) {
+  .contact-footer {
+    gap: 6px;
+  }
+  .contact-footer .pill {
+    padding-inline: 10px;
+  }
+  .footer-email {
+    display: none;
+  }
+  .footer-email-short {
+    display: inline;
+  }
+}
+@media (max-width: 400px) {
+  .hero .pill {
+    margin-inline: 0;
+  }
+  .wing small {
+    font-size: 13px;
+  }
+  header button {
+    padding: 0 7px;
+  }
+  .right h2,
+  .right em {
+    font-size: 8vw;
+  }
+  .bar .pill,
+  .hero .pill {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .chips {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (min-width: 760px) {
+  .right {
+    padding-left: 8.2cqw;
+  }
+  .right p {
+    max-width: 24cqw;
+  }
+  .light .left h1 {
+    max-width: 24cqw;
+  }
+  .wing .pill {
+    white-space: nowrap;
+  }
+  aside a:is(:hover, :focus-visible, .chosen) {
+    position: relative;
+    z-index: 2;
+  }
+  aside a:is(:hover, :focus-visible, .chosen) span {
+    font-size: 15px;
+  }
+}
+@media (min-width: 760px) and (max-width: 960px) {
+  .wing .pill {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  .wing p {
+    font-size: 15px;
+  }
+  .right {
+    padding-left: 7.6cqw;
+  }
+}
+.track i:before {
+  left: 0;
+}
+@media (max-width: 759px) {
+  .portrait {
+    position: relative;
+    z-index: 1;
+  }
+  .hero:before {
+    clip-path: polygon(
+      0 0,
+      33% 0,
+      22% 100%,
+      78% 100%,
+      67% 0,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+  }
+}
+/* Keep the phone portrait centred when switching from absolute to grid positioning. */
+@media (max-width: 759px) {
+  .portrait {
+    left: auto;
+    bottom: auto;
+  }
+  .study h2,
+  h2 {
+    overflow-wrap: anywhere;
+    font-size: clamp(35px, 10vw, 48px);
+  }
+  .track .event h3 {
+    font-size: 28px;
+  }
+  .hero .right h2 {
+    font-size: 8vw;
+  }
+  .bar {
+    gap: 4px;
+  }
+}
+@media (max-height: 600px) and (min-width: 1001px) {
+  aside {
+    top: var(--header-height);
+    max-height: calc(100dvh - var(--header-height) - var(--footer-height));
+    overflow: auto;
+  }
+}
+#float {
+  max-height: 95vh;
+  overflow: hidden;
+}
+aside a.chosen {
+  max-width: calc(max(145px, 10.6vw) - 1vw - 5px);
+  padding-inline: 10px;
+}
+aside a.chosen span {
+  font-size: 14px;
+}

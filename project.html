@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arin Thamke · AI Engineer</title>
+    <meta
+      name="description"
+      content="AI, data engineering and software projects by Arin Thamke, MSc Artificial Intelligence student in Dublin."
+    />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/projects.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/dialogs.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="preload" href="assets/0.webp" as="image" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body data-page="project">
+    <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <defs>
+        <clipPath id="left" clipPathUnits="objectBoundingBox">
+          <path
+            d="M0 0 H.94 Q1 0 .99 .065 C.89 .36 .86 .6 .81 .93 Q.8 1 .745 1 H0 Z"
+          />
+        </clipPath>
+        <clipPath id="right" clipPathUnits="objectBoundingBox">
+          <path
+            d="M1 0 H.06 Q0 0 .01 .065 C.11 .36 .14 .6 .19 .93 Q.2 1 .255 1 H1 Z"
+          />
+        </clipPath>
+      </defs>
+    </svg>
+    <header></header>
+    <aside></aside>
+    <main>
+      <section class="study">
+        <div class="bar">
+          <a class="pill" id="back" href="index.html#projects">← Back</a
+          ><button class="pill accent" id="switch">
+            Switch project <span data-icon="chevron-down"></span>
+          </button>
+        </div>
+        <strong id="category"></strong>
+        <h2 id="title"></h2>
+        <div class="lead">
+          <img id="cover" alt="" />
+          <div>
+            <h4>Problem</h4>
+            <p id="problem"></p>
+            <strong id="tools"></strong>
+          </div>
+        </div>
+        <h4>Architecture</h4>
+        <div class="flow"></div>
+        <div id="facts"></div>
+        <div class="chips" id="links"></div>
+      </section>
+    </main>
+    <dialog></dialog>
+    <div id="float" hidden></div>
+  </body>
+</html>
