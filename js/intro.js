@@ -64,9 +64,10 @@ export function playIntro({
   });
   motion.addEventListener("change", onMotionChange);
 
-  const width = (canvas.width = mask.width = canvas.clientWidth);
-  const height = (canvas.height = mask.height = canvas.clientHeight);
-  const logoFont = `${weight} ${Math.min(width * 0.45, 260)}px ${font}`;
+  const width = (canvas.width = canvas.clientWidth);
+  const height = (canvas.height = canvas.clientHeight);
+  const fontSize = Math.min(width * 0.45, 260);
+  const logoFont = `${weight} ${fontSize}px ${font}`;
 
   // Wait for the local logo font so the particle positions use its real shape.
   document.fonts.load(logoFont, "AT").then(drawLogo, drawLogo);
@@ -75,24 +76,34 @@ export function playIntro({
     ink.font = logoFont;
     ink.textBaseline = "middle";
     const aWidth = ink.measureText("A").width;
-    const left = (width - aWidth - ink.measureText("T").width) / 2;
+    const wordWidth = aWidth + ink.measureText("T").width;
+    const left = (width - wordWidth) / 2;
+    // Sample only the logo area, on the same 8px grid as the visible canvas.
+    const maskLeft = Math.max(0, Math.floor((left - fontSize / 2) / 8) * 8);
+    const maskTop = Math.max(0, Math.floor((height / 2 - fontSize) / 8) * 8);
+    mask.width = Math.min(width, Math.ceil(left + wordWidth + fontSize / 2)) - maskLeft;
+    mask.height = Math.min(height, Math.ceil(height / 2 + fontSize)) - maskTop;
+    ink.font = logoFont;
+    ink.textBaseline = "middle";
+    const logoX = left - maskLeft;
+    const logoY = height / 2 - maskTop;
     ink.fillStyle = a;
-    ink.fillText("A", left, height / 2);
+    ink.fillText("A", logoX, logoY);
     ink.fillStyle = t;
-    ink.fillText("T", left + aWidth, height / 2);
+    ink.fillText("T", logoX + aWidth, logoY);
 
     // Sample the painted letters to find where each dot should land.
-    const pixels = ink.getImageData(0, 0, width, height).data;
+    const pixels = ink.getImageData(0, 0, mask.width, mask.height).data;
     const dots = [];
-    for (let x = 0; x < width; x += 8) {
-      for (let y = 0; y < height; y += 8) {
-        const i = (y * width + x) * 4;
+    for (let x = 0; x < mask.width; x += 8) {
+      for (let y = 0; y < mask.height; y += 8) {
+        const i = (y * mask.width + x) * 4;
         if (pixels[i + 3] <= 128) continue;
         dots.push({
           startX: Math.random() * width,
           startY: Math.random() * height,
-          x,
-          y,
+          x: x + maskLeft,
+          y: y + maskTop,
           color: `rgb(${pixels[i]}, ${pixels[i + 1]}, ${pixels[i + 2]})`,
         });
       }

@@ -55,11 +55,11 @@ section:first-child {
 .left small {
   color: var(--accent);
 }
-h1 {
+.hero h1 {
   font-size: 6.32cqw;
   letter-spacing: -0.047em;
 }
-.light h1 {
+.light .hero h1 {
   font-weight: 550;
   font-size: 5.5cqw;
 }
@@ -133,4 +133,77 @@ dialog img,
 #example img {
   height: 16cqw;
   min-height: 175px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter .wing::before,
+  .hero-enter::before {
+    animation: hero-panel var(--motion-entrance) var(--motion-ease) backwards;
+  }
+  .hero-enter .left {
+    --panel-from: -12px 0;
+  }
+  .hero-enter .right {
+    --panel-from: 12px 0;
+  }
+  .hero-enter .portrait {
+    animation: hero-portrait 620ms var(--motion-ease) var(--motion-stagger) backwards;
+  }
+  .hero-enter :is(h1, .right h2) {
+    animation: hero-headline var(--motion-entrance) var(--motion-ease)
+      calc(2 * var(--motion-stagger)) backwards;
+  }
+  .hero-enter .wing :is(small, p, .pill) {
+    animation: hero-support 400ms var(--motion-ease) var(--motion-stagger) backwards;
+  }
+  .hero-enter .wing p {
+    animation-delay: calc(3 * var(--motion-stagger));
+  }
+  .hero-enter .wing .pill {
+    animation-delay: calc(4 * var(--motion-stagger));
+  }
+  .hero-enter .pill:focus-visible {
+    animation: none;
+  }
+}
+@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .hero-enter .right em {
+    animation: hero-headline var(--motion-entrance) var(--motion-ease)
+      calc(3 * var(--motion-stagger)) backwards;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait {
+    transition: transform var(--motion-hover) var(--motion-ease);
+    transform: perspective(900px)
+      translate(var(--portrait-x, 0px), var(--portrait-y, 0px))
+      rotateX(var(--portrait-tilt-x, 0deg)) rotateY(var(--portrait-tilt-y, 0deg));
+  }
+}
+@keyframes hero-panel {
+  from {
+    translate: var(--panel-from, 0 8px);
+    opacity: 0.55;
+  }
+}
+@keyframes hero-portrait {
+  from {
+    translate: 0 13px;
+    opacity: 0.55;
+  }
+}
+@keyframes hero-headline {
+  from {
+    clip-path: inset(0 -0.15em 82% -0.15em);
+    translate: 0 0.12em;
+  }
+  to {
+    clip-path: inset(-0.2em -0.15em -0.2em -0.15em);
+  }
+}
+@keyframes hero-support {
+  from {
+    translate: 0 6px;
+    opacity: 0.75;
+  }
 }

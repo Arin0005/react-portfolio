@@ -29,9 +29,6 @@
   .flow div + div:before {
     left: -22px;
   }
-  .db {
-    grid-template-columns: 38% 1fr;
-  }
   .split {
     gap: 4%;
   }
@@ -89,13 +86,6 @@
   .split {
     grid-template-columns: 40% 1fr;
   }
-  .db {
-    display: block;
-  }
-  .db code {
-    display: block;
-    margin-bottom: 8px;
-  }
 }
 @media (max-width: 759px) {
   body {
@@ -148,8 +138,8 @@
   .right small {
     display: none;
   }
-  h1,
-  .light h1 {
+  .hero h1,
+  .light .hero h1 {
     font-size: clamp(48px, 14vw, 76px);
     grid-area: 2/1;
   }
@@ -194,6 +184,9 @@
     margin-left: 4%;
     background: var(--accent);
     color: var(--on);
+  }
+  .right .pill:focus-visible {
+    outline-color: var(--accent);
   }
   .left .pill {
     justify-self: end;
@@ -253,6 +246,7 @@
   }
   .row span {
     font-size: 27px;
+    margin-inline-end: 0;
   }
   .row a {
     justify-content: start;
@@ -310,7 +304,7 @@
   dialog {
     padding: 20px;
   }
-  .track button {
+  .track .timeline-card {
     width: 85vw;
   }
   .event,
@@ -320,33 +314,16 @@
   .controls {
     justify-content: start;
   }
-  .track i:before {
-    left: 0;
-  }
-  .study article h4 {
+  .study article h2 {
     margin-bottom: 12px;
   }
-  .contact-note {
+  footer {
     margin-top: 48px;
     padding: 48px 0;
   }
   .split .chips {
     max-height: 230px;
     overflow: auto;
-  }
-}
-@media (max-width: 480px) {
-  .contact-footer {
-    gap: 6px;
-  }
-  .contact-footer .pill {
-    padding-inline: 10px;
-  }
-  .footer-email {
-    display: none;
-  }
-  .footer-email-short {
-    display: inline;
   }
 }
 @media (max-width: 400px) {
@@ -373,9 +350,16 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *, *::before, *::after {
     animation: none !important;
     transition: none !important;
+  }
+  .row a:hover span,
+  .pill:hover,
+  .chips button:hover,
+  .controls button:hover,
+  .row button:hover {
+    transform: none;
   }
 }
 @media (min-width: 760px) {
@@ -411,9 +395,6 @@
     padding-left: 7.6cqw;
   }
 }
-.track i:before {
-  left: 0;
-}
 @media (max-width: 759px) {
   .portrait {
     position: relative;
@@ -438,13 +419,16 @@
     left: auto;
     bottom: auto;
   }
-  .study h2,
-  h2 {
+  h2,
+  .page-heading {
     overflow-wrap: anywhere;
     font-size: clamp(35px, 10vw, 48px);
   }
-  .track .event h3 {
+  .track .event-title {
     font-size: 28px;
+  }
+  .track .event-place {
+    font-size: 17px;
   }
   .hero .right h2 {
     font-size: 8vw;
@@ -456,13 +440,9 @@
 @media (max-height: 600px) and (min-width: 1001px) {
   aside {
     top: var(--header-height);
-    max-height: calc(100dvh - var(--header-height) - var(--footer-height));
+    max-height: calc(100vh - var(--header-height));
     overflow: auto;
   }
-}
-#float {
-  max-height: 95vh;
-  overflow: hidden;
 }
 aside a.chosen {
   max-width: calc(max(145px, 10.6vw) - 1vw - 5px);

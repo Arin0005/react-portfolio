@@ -1,0 +1,211 @@
+.diagram-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.diagram-heading p {
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  #replay {
+    display: none;
+  }
+}
+.chain {
+  display: flex;
+  align-items: stretch;
+  margin: 32px 0;
+  --step-time: 360ms;
+}
+.chain button {
+  min-width: 0;
+  flex: 1;
+  background: var(--panel);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  flex-direction: column;
+  padding: 22px 10px;
+  gap: 6px;
+  font-size: 16px;
+  transition: background-color var(--motion-hover), border-color var(--motion-hover);
+}
+.chain button:hover {
+  color: var(--fg);
+}
+.chain strong {
+  font-size: clamp(20px, 1.65vw, 28px);
+}
+.chain small {
+  color: var(--muted);
+  font: 14px monospace;
+}
+.chain button.related {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.chain button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, var(--panel));
+}
+.connector {
+  position: relative;
+  width: clamp(32px, 3.5vw, 68px);
+  align-self: center;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font: 26px/1 DM, sans-serif;
+  transition: color var(--motion-hover), scale var(--motion-hover);
+}
+.connector.linked {
+  color: var(--accent);
+  scale: 1.12;
+}
+.annotation {
+  min-height: 4.35em;
+  overflow-wrap: anywhere;
+  max-width: 86ch;
+  font-size: clamp(17px, 1.3vw, 21px);
+}
+#schema button {
+  align-items: start;
+  justify-content: start;
+  padding: 20px clamp(10px, 1.1vw, 20px);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#schema code {
+  color: var(--accent);
+  font-size: clamp(14px, 1.25vw, 21px);
+  margin-bottom: 12px;
+}
+#schema b {
+  display: inline-block;
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 1px 5px;
+  margin-right: 4px;
+  font-size: 12px;
+}
+#tables > small {
+  display: block;
+  max-width: 75ch;
+  color: var(--muted);
+}
+#chart {
+  max-width: 1050px;
+}
+#chart button {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  text-align: left;
+  padding: 14px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  margin-bottom: 8px;
+}
+#chart [aria-pressed="true"] {
+  background: var(--panel);
+  border-color: var(--accent);
+}
+.scale {
+  grid-column: 1 / -1;
+  height: 12px;
+  border-radius: 8px;
+  background: var(--line);
+}
+.scale i {
+  display: block;
+  background: var(--accent);
+  border-radius: inherit;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(var(--value));
+  transition: transform var(--motion-component) var(--motion-ease);
+}
+[data-id="graph-base"] i {
+  background: var(--muted);
+}
+@media (max-width: 1180px) {
+  #schema {
+    flex-direction: column;
+  }
+  #schema button {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  #schema code {
+    flex-basis: 100%;
+    margin-bottom: 0;
+  }
+  #schema .connector {
+    rotate: 90deg;
+    height: 36px;
+  }
+}
+@media (max-width: 850px) {
+  #pipeline {
+    flex-direction: column;
+  }
+  #pipeline button {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    text-align: left;
+    padding: 14px 20px;
+  }
+  #pipeline small {
+    grid-row: span 2;
+  }
+  #pipeline .connector {
+    rotate: 90deg;
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #pipeline.entered button {
+    animation: stage-on var(--step-time) ease-out calc(var(--step) * var(--step-time));
+  }
+  #pipeline.entered .connector {
+    animation: draw-link var(--step-time) ease-out calc(var(--step) * var(--step-time)) backwards;
+  }
+  #pipeline.entered .connector::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+    animation: send-record var(--step-time) linear calc(var(--step) * var(--step-time));
+  }
+  #chart.entered i {
+    animation: grow-value var(--motion-entrance) var(--motion-ease);
+  }
+  #schema .linked {
+    animation: join-on var(--motion-component) var(--motion-ease);
+  }
+}
+@keyframes stage-on {
+  45% { box-shadow: inset 0 0 0 2px var(--accent); translate: 0 -3px; }
+}
+@keyframes draw-link {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes send-record {
+  from { left: 0; opacity: 1; }
+  to { left: calc(100% - 6px); opacity: 1; }
+}
+@keyframes grow-value {
+  from { transform: scaleX(0); }
+}
+@keyframes join-on {
+  60% { scale: 1.26; }
+}

@@ -1,3 +1,25 @@
+#projects {
+  position: relative;
+  isolation: isolate;
+  padding-inline: clamp(12px, 1.4vw, 24px);
+}
+#projects::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 var(--projects-background-left, 0px);
+  width: var(--projects-background-width, 100%);
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 40px, black calc(100% - 40px), transparent);
+  background-color: var(--bg);
+  background-color: color-mix(in srgb, var(--project-accent, var(--bg)) 20%, var(--bg));
+  transition: background-color 0.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  #projects::before {
+    transition: none;
+  }
+}
 #rows {
   margin-top: 55px;
 }
@@ -9,10 +31,14 @@
 }
 .row a {
   flex: 1;
+  min-width: 0;
   justify-content: space-between;
   padding: 27px 0;
 }
 .row span {
+  min-width: 0;
+  margin-inline-end: 12px;
+  overflow-wrap: anywhere;
   font-size: clamp(32px, 3.55vw, 66px);
   letter-spacing: -0.055em;
   line-height: 1.12;
@@ -23,7 +49,11 @@
 }
 .row small {
   color: var(--muted);
-  width: 29%;
+  flex: 0 0 29%;
+  overflow-wrap: anywhere;
+}
+.row button {
+  flex: none;
 }
 .row button,
 .controls button,
@@ -35,22 +65,117 @@
 }
 #float {
   position: fixed;
-  pointer-events: none;
-  right: 5vw;
-  background: var(--fg);
-  color: var(--bg);
+  top: calc(var(--header-height) + 12px);
+  right: clamp(12px, 2vw, 28px);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  width: 40vw;
+  max-height: calc(100dvh - var(--header-height) - 24px);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 0 0 1px var(--line), 0 12px 30px #0003;
   padding: 14px;
   border-radius: 25px;
   z-index: 8;
-  animation: enter 0.2s;
+  animation: preview-fade 120ms var(--motion-ease);
+}
+#float.has-live-preview {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 60vw;
+  min-height: min(50dvh, 480px, calc(100dvh - var(--header-height) - 24px));
+}
+#float:not(.has-live-preview) {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 12px;
+  min-height: min(42dvh, 340px, calc(100dvh - var(--header-height) - 24px));
+}
+#float .preview-image {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+#float .preview-image img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.preview-info {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+}
+.preview-copy {
+  padding: 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.preview-copy::-webkit-scrollbar {
+  display: none;
+}
+dialog .preview-actions {
+  margin-top: 14px;
+}
+#float .preview-actions {
+  gap: 6px;
+  padding: 8px 4px 4px;
+}
+.preview-live {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: white;
+}
+.preview-live iframe {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: block;
+  width: calc(100% + var(--preview-scrollbar-width, 0px));
+  height: 100%;
+  border: 0;
 }
 #float img {
-  height: 38vh;
+  display: block;
+  height: clamp(64px, 18dvh, 128px);
 }
 #float p,
 #float h4 {
-  margin: 10px;
+  margin: 8px 0 0;
   color: inherit;
+}
+#float h4 {
+  font-size: 22px;
+}
+#float h4:first-child {
+  margin-top: 0;
+}
+#float p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+#float .pill {
+  background: var(--panel);
+  color: var(--fg);
+}
+#float .pill.accent {
+  background: var(--accent);
+  color: var(--on);
+}
+#float strong {
+  color: inherit;
+  font-size: inherit;
+}
+#float .pill:hover {
+  background: var(--accent);
+  color: var(--on);
+}
+@keyframes preview-fade {
+  from {
+    opacity: 0;
+  }
 }
 .split,
 .lead {
@@ -87,4 +212,134 @@
 #matches p {
   margin: 8px 0;
   font-size: 18px;
+}
+.split > *, #matches a > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.filter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+.filter-actions button:disabled {
+  opacity: 0.65;
+  pointer-events: none;
+}
+.tool-group {
+  margin-bottom: 12px;
+}
+.tool-group strong {
+  width: 100%;
+}
+.skill {
+  padding: 6px;
+  margin: -6px;
+}
+.skill button {
+  position: relative;
+}
+.skill button[aria-pressed="true"]::before {
+  content: "✓";
+  position: absolute;
+  top: -4px;
+  right: -3px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 13px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+mark {
+  background: var(--panel);
+  color: var(--accent);
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+#case-content {
+  border-top: 3px solid var(--case-accent);
+  padding-top: 24px;
+  transition: border-color var(--motion-component);
+}
+#case-content:has(#case-details[hidden]) {
+  border-top-color: var(--line);
+}
+#overview a {
+  min-height: 0;
+  text-decoration: underline;
+}
+#title {
+  font-size: clamp(36px, 5.4vw, 92px);
+  overflow-wrap: anywhere;
+  margin-top: 18px;
+}
+#category {
+  color: color-mix(in srgb, var(--case-accent) 35%, var(--fg));
+  transition: color var(--motion-component);
+}
+.study .flow div {
+  background: color-mix(in srgb, var(--case-accent) 12%, var(--panel));
+  transition: background-color var(--motion-component);
+}
+#switch svg, .source svg {
+  transition: transform var(--motion-hover) var(--motion-ease);
+}
+#switch[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.source:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -2px);
+}
+.source {
+  position: relative;
+}
+#job-match {
+  border-block: 1px solid var(--line);
+  padding: 18px 0;
+}
+#job-match summary {
+  cursor: pointer;
+  font-size: clamp(24px, 2vw, 32px);
+  padding: 8px 0;
+  color: var(--accent);
+}
+#description {
+  display: block;
+  width: 100%;
+  margin: 10px 0 18px;
+  padding: 18px;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font: inherit;
+  resize: vertical;
+}
+#job-summary {
+  line-height: 1.9;
+}
+#job-projects a {
+  display: block;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+#job-projects p {
+  margin: 6px 0 10px;
+}
+#job-history-heading {
+  margin-top: 32px;
+}
+#job-history article:first-of-type {
+  margin-top: 16px;
+}
+#job-projects, #job-history {
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #job-match[open] > :not(summary), #job-projects a {
+    animation: enter var(--motion-component) var(--motion-ease);
+  }
 }

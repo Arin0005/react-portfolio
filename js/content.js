@@ -1,3 +1,5 @@
+import { maintenancePaper, railResult, railLimitation, modelResults, graphLimitation } from "./evidence.js";
+
 // Add public asset paths relative to index.html. Leave unknown fields empty.
 export const cv = "",
   endDate = "",
@@ -20,7 +22,7 @@ export const events = [
     detail:
       "My paper on predictive maintenance using IoT appeared in the conference proceedings.",
     photo: "",
-    link: "https://digitalxplore.org/proceeding.php?pid=3386",
+    link: maintenancePaper,
   },
   {
     date: "2025",
@@ -52,7 +54,8 @@ export const jobs = [
     "Sep – Nov 2025 · Remote",
     "Uptricks Services",
     "Machine Learning Intern",
-    "I prepared data, engineered features and trained models with Pandas and scikit-learn. I also explored TensorFlow and PyTorch.",
+    "I prepared data, engineered features and trained models with Pandas and scikit-learn.",
+    ["TensorFlow", "PyTorch"],
   ],
   [
     "May – Sep 2025 · Remote",
@@ -61,6 +64,9 @@ export const jobs = [
     "I built reusable React components and hooks, integrated Firebase authentication and kept data in sync.",
   ],
 ];
+export function jobDescription(description, explored = []) {
+  return explored.length ? description + " I also explored " + explored.join(" and ") + "." : description;
+}
 export const education = [
   [
     "2026 – 2027 · In progress",
@@ -79,6 +85,7 @@ const git = "https://github.com/";
 export const projects = [
   {
     id: "health",
+    accent: "#269b83",
     title: "Smart Health report analyzer",
     category: "Applied AI",
     image: "pulse.svg",
@@ -99,6 +106,7 @@ export const projects = [
   },
   {
     id: "weather",
+    accent: "#438cdb",
     title: "Irish Rail delays and weather",
     category: "Data engineering",
     image: "1.webp",
@@ -110,16 +118,15 @@ export const projects = [
     method:
       "Python loads services and movements into Oracle. Separate joins preserve weather observations for arrivals and departures.",
     role: "I set the requirements, designed the workflow, tested it and analysed the data. ChatGPT and Claude generated the code.",
-    result:
-      "1,295 services and 41,112 movement records across eight train codes in six months.",
-    limits:
-      "The analysis covers a subset of services and cannot establish causation.",
+    result: railResult,
+    limits: railLimitation,
     repo:
       git +
       "Arin0005/CA02-Programming-for-Data-Analysis-DBS/tree/oracle-integration",
   },
   {
     id: "maintenance",
+    accent: "#d4823c",
     title: "Predictive maintenance",
     category: "Machine learning",
     image: "5.webp",
@@ -135,13 +142,13 @@ export const projects = [
     method:
       "I combined a CNN-LSTM for remaining life estimation with a voting ensemble using Random Forest, XGBoost, LightGBM, SVM and Gradient Boosting for fault detection.",
     role: "I developed the hybrid model framework.",
-    result:
-      "Reported R² of 0.9935, classification accuracy of 93.4% and F1 of 93.3%. Published at IISTEM in April 2026.",
+    result: modelResults.maintenance,
     repo: git + "Arin0005/Predictive-Maintenance-Dahsboard",
-    paper: events[1].link,
+    paper: maintenancePaper,
   },
   {
     id: "seva",
+    accent: "#ba6581",
     title: "Local Seva",
     category: "Software",
     image: "8.webp",
@@ -155,6 +162,7 @@ export const projects = [
   },
   {
     id: "graph",
+    accent: "#9868cf",
     title: "Disease graph study",
     category: "Graph learning",
     image: "2.webp",
@@ -165,13 +173,12 @@ export const projects = [
     method:
       "I compared classification using graph features with a baseline in scikit-learn.",
     role: "My teammate built the graph. I analysed the data.",
-    result:
-      "Mean ROC AUC of 0.546 with a standard deviation of 0.112 against a 0.500 baseline.",
-    limits:
-      "The gain of 0.046 is smaller than the reported standard deviation. The mean alone gives limited evidence of improvement.",
+    result: modelResults.graph,
+    limits: graphLimitation,
   },
   {
     id: "credit",
+    accent: "#6885c4",
     title: "Credit card default",
     category: "Machine learning",
     image: "3.webp",
@@ -185,6 +192,7 @@ export const projects = [
   },
   {
     id: "madad",
+    accent: "#e0815d",
     title: "Rail Madad",
     category: "Computer vision",
     image: "6.webp",
@@ -200,6 +208,7 @@ export const projects = [
   },
   {
     id: "waste",
+    accent: "#62954f",
     title: "Waste classifier",
     category: "Computer vision",
     image: "7.webp",
@@ -209,11 +218,12 @@ export const projects = [
     flow: ["Waste image", "CNN classification", "Material category"],
     method:
       "I used data augmentation and transfer learning to train a convolutional neural network.",
-    result: "Reported classification accuracy of 89%.",
+    result: modelResults.waste,
     repo: git + "Arin0005/Waste-Classifier-Ml-Model",
   },
   {
     id: "resolution",
+    accent: "#358f91",
     title: "Image super resolution",
     category: "Computer vision",
     image: "detail.svg",
@@ -230,6 +240,7 @@ export const projects = [
   },
   {
     id: "news",
+    accent: "#b2994c",
     title: "AI News Summarizer",
     category: "Language processing",
     image: "9.webp",
@@ -244,6 +255,7 @@ export const projects = [
   },
   {
     id: "react",
+    accent: "#42a8c9",
     title: "First React portfolio",
     category: "Front end",
     image: "4.webp",

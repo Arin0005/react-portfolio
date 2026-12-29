@@ -3,18 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Developer · Arin Thamke</title>
-    <meta
-      name="description"
-      content="AI, data engineering and software projects by Arin Thamke, MSc Artificial Intelligence student in Dublin."
-    />
+    <title>Developer Portfolio · Arin Thamke</title>
+    <meta name="description" content="Explore Arin Thamke’s Irish Rail data pipeline and Oracle schema, machine learning evaluations, and technical project case studies." />
+    <meta property="og:title" content="Developer Portfolio · Arin Thamke" />
+    <meta property="og:description" content="Explore Arin Thamke’s Irish Rail data pipeline and Oracle schema, machine learning evaluations, and technical project case studies." />
+    <script>
+      try {
+        document.documentElement.classList.toggle("light", localStorage.getItem("portfolio-theme") === "light");
+      } catch {
+        // Keep Copper when storage is disabled.
+      }
+    </script>
     <link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/home.css" />
     <link rel="stylesheet" href="css/projects.css" />
     <link rel="stylesheet" href="css/sections.css" />
     <link rel="stylesheet" href="css/dialogs.css" />
     <link rel="stylesheet" href="css/responsive.css" />
-    <link rel="preload" href="assets/0.webp" as="image" />
+    <link rel="stylesheet" href="css/view-motion.css" />
+    <link rel="stylesheet" href="css/developer.css" />
     <script type="module" src="js/main.js"></script>
   </head>
   <body data-page="developer">
@@ -32,54 +39,41 @@
         </clipPath>
       </defs>
     </svg>
+    <a class="skip-link pill" href="#main-content">Skip to content</a>
     <header></header>
-    <aside></aside>
-    <main>
+    <aside><nav aria-label="Portfolio sections"></nav></aside>
+    <main id="main-content" tabindex="-1">
       <section id="developer">
-        <h2>Developer</h2>
+        <h1 class="page-heading">Developer</h1>
         <p>From raw records to a working product.</p>
-        <h3>01 &nbsp; / &nbsp; Data pipeline</h3>
-        <div class="flow">
-          <div>Collect<br />Train movements + weather</div>
-          <div>Transform<br />Python ETL</div>
-          <div>Store<br />Oracle tables</div>
-          <div>Explore<br />Streamlit analysis</div>
+        <h2 class="technical-heading">01 &nbsp; / &nbsp; Data pipeline</h2>
+        <div class="diagram-heading">
+          <p>Irish Rail delays and weather · Select a stage to trace the workflow. This diagram uses no live data.</p>
+          <button class="pill" id="replay" hidden>Replay flow</button>
         </div>
+        <div id="pipeline" class="chain" role="group" aria-label="Irish Rail processing stages"></div>
+        <p id="stage-note" class="annotation"></p>
         <a class="pill accent" href="project.html?id=weather&amp;from=developer"
           >Irish Rail case study<span data-icon="arrow-up-right"></span
         ></a>
       </section>
       <section id="tables">
-        <h3>02 &nbsp; / &nbsp; Oracle tables</h3>
-        <div class="db"><code>TRAIN_SERVICES</code>ServiceID</div>
-        <div class="db">
-          <code>TRAIN_MOVEMENTS</code>ServiceID · ArrivalWeatherID ·
-          DepartureWeatherID
-        </div>
-        <div class="db"><code>WEATHER</code>WeatherID · WeatherLocationID</div>
-        <div class="db"><code>WEATHER_LOCATIONS</code>WeatherLocationID</div>
-        <p>
-          Each movement links to a service. Separate weather IDs let arrival and
-          departure conditions differ. Left joins keep movements even when
-          weather data is missing.
-        </p>
+        <h2 class="technical-heading">02 &nbsp; / &nbsp; Oracle tables</h2>
+        <p>Follow the arrows from each reference to the record it identifies. Select a table to isolate its joins.</p>
+        <div class="chain" id="schema" role="group" aria-label="Oracle table relationships"></div>
+        <p id="table-note" class="annotation"></p>
+        <small>PK and FK show logical primary and foreign keys used by the queries. The loader matches movements by service and stop order. Database constraints are unverified.</small>
       </section>
       <section id="models">
-        <h3>03 &nbsp; / &nbsp; Model comparison</h3>
-        <h4>Disease graph · Mean ROC AUC</h4>
-        Baseline · 0.500<meter min="0" max="1" value=".5"></meter>Graph study ·
-        0.546<meter min="0" max="1" value=".546"></meter>
-        <p>
-          The gain of 0.046 is smaller than the reported standard deviation. The
-          mean alone gives limited evidence of improvement.
-        </p>
-        <a class="pill accent" href="project.html?id=graph&amp;from=developer"
-          >Inspect the study<span data-icon="arrow-up-right"></span
-        ></a>
+        <h2 class="technical-heading">03 &nbsp; / &nbsp; Model evaluation</h2>
+        <div class="chips" id="metrics" role="group" aria-label="Evaluation metric"></div>
+        <p id="metric-note"></p>
+        <div id="chart" role="group" aria-label="Reported evaluation results"></div>
+        <div id="model-detail" aria-live="polite"></div>
       </section>
       <section id="toolbox">
         <h2>Toolbox</h2>
-        <p>Choose a tool to see where I used it.</p>
+        <p>Select one or more tools. Projects using any of them appear in order of how many tools match.</p>
         <div class="split">
           <div>
             <label

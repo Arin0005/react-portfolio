@@ -10,6 +10,27 @@ dialog {
 dialog[open] {
   animation: enter 0.2s;
 }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    dialog:not(#intro):not(:has(.event-detail)) {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 200ms, transform 200ms,
+        display 200ms allow-discrete, overlay 200ms allow-discrete;
+    }
+    dialog[open]:not(#intro):not(:has(.event-detail)) {
+      animation: none;
+      transform: none;
+      opacity: 1;
+    }
+    @starting-style {
+      dialog[open]:not(#intro):not(:has(.event-detail)) {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+  }
+}
 dialog::backdrop {
   background: #0009;
   backdrop-filter: blur(8px);

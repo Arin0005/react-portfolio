@@ -29,20 +29,16 @@ export const working = /* HTML */ `<section id="working">
       ></a>
     </div>
   </article>
-  <div class="contact-note">
+  <footer>
     <h2><em>Let’s talk.</em></h2>
     <p>
       I’m looking for AI, data and software roles in Ireland. I’d also love to
       join the Give(a)Go hackathon community.
     </p>
-  </div>
+    <div class="chips">
+      <a class="pill accent" href="mailto:${email}">${email} ↗</a
+      ><a class="pill" href="https://github.com/Arin0005">GitHub ↗</a
+      ><a class="pill" href="https://linkedin.com/in/arin-thamke">LinkedIn ↗</a>
+    </div>
+  </footer>
 </section>`;
-
-export const footer = /* HTML */ `<footer class="contact-footer">
-  <a class="pill accent" href="mailto:${email}" aria-label="Email ${email}">
-    <span class="footer-email">${email} ↗</span>
-    <span class="footer-email-short">Email ↗</span>
-  </a>
-  <a class="pill" href="https://github.com/Arin0005">GitHub ↗</a>
-  <a class="pill" href="https://linkedin.com/in/arin-thamke">LinkedIn ↗</a>
-</footer>`;
