@@ -9,10 +9,36 @@ export function showIcons() {
 
 export const contact = `<a class="pill primary contact-link" href="mailto:${email}">${icons.mail} Get in touch</a>`;
 
+function parseUrl(value) {
+  if (!value) return null;
+  try {
+    const url = new URL(value, document.baseURI);
+    return url.username || url.password ? null : url;
+  } catch {
+    return null;
+  }
+}
+
+export function localAsset(value) {
+  const url = parseUrl(value);
+  const folder = new URL("assets/", document.baseURI);
+  return url?.origin === folder.origin && url.pathname.startsWith(folder.pathname) ? url : null;
+}
+
+export function publicHttps(value) {
+  const url = parseUrl(value);
+  return url?.protocol === "https:" ? url : null;
+}
+
+export function attribute(value) {
+  return String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+}
+
 export function external(url, title, hint) {
-  if (!url) return "";
+  const destination = localAsset(url) || publicHttps(url);
+  if (!destination) return "";
   const tip = hint ? `<span class="hint" aria-hidden="true">${hint} · New tab</span>` : "";
-  return `<a class="pill source" href="${url}" target="_blank" rel="noopener"
+  return `<a class="pill source" href="${attribute(destination.href)}" target="_blank" rel="noopener noreferrer"
     aria-label="${title} (opens in a new tab)">${title} ${icons["external-link"]}${tip}</a>`;
 }
 

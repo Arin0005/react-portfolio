@@ -3,15 +3,6 @@ import { evaluations, percent, railResult, railLimitation } from "./evidence.js"
 import { url } from "./projects.js";
 import { reduced, reveal, rearrange } from "./motion.js";
 
-// Irish Rail, oracle-integration branch. See README for the source files.
-const stages = [
-  ["Collect", "Irish Rail API", "Python requests train movements from Irish Rail. Each service has a sequence of stops."],
-  ["Validate", "Python ETL", "Check the route and stop order, flag duplicates and convert times to UTC before loading."],
-  ["Store", "Oracle", "Reuse existing service IDs. Merge movements by service and stop order so another load does not duplicate a stop."],
-  ["Link", "Open-Meteo", "Match hourly observations by station and scheduled time. Separate left joins keep a movement even if arrival or departure weather is missing."],
-  ["Explore", "Streamlit", railResult + " " + railLimitation],
-];
-
 const tables = [
   ["TRAIN_SERVICES", ["PK ServiceID", "TrainCode", "TrainDate"], "One service can have many movements. Both tables use ServiceID."],
   ["TRAIN_MOVEMENTS", ["FK ServiceID", "LocationOrder", "FK ArrivalWeatherID", "FK DepartureWeatherID"], "ServiceID points to TRAIN_SERVICES. Both weather references point to WEATHER.WeatherID, so conditions can differ between arrival and departure."],
@@ -19,40 +10,46 @@ const tables = [
   ["WEATHER_LOCATIONS", ["PK WeatherLocationID", "StationCode"], "The station lookup provides the location used to associate hourly weather records with a stop."],
 ];
 
-function diagram(id, items, noteId) {
-  const chain = document.getElementById(id);
-  const note = document.getElementById(noteId);
-  const schema = id === "schema";
+function buildSchema() {
+  const schema = document.querySelector("#schema");
   // Tables are laid out in join order, with two distinct weather references.
-  const arrows = schema ? ["←", "⇉", "→"] : ["→", "→", "→", "→"];
-  items.forEach(([name, detail], i) => {
-    if (i) {
+  const arrows = ["←", "⇉", "→"];
+  tables.forEach(([name, columns, explanation], index) => {
+    if (index) {
       const arrow = document.createElement("span");
       arrow.className = "connector";
       arrow.ariaHidden = "true";
-      arrow.textContent = arrows[i - 1];
-      arrow.style.setProperty("--step", i - 1);
-      chain.append(arrow);
+      arrow.textContent = arrows[index - 1];
+      schema.append(arrow);
     }
     const button = document.createElement("button");
-    button.style.setProperty("--step", i);
-    button.innerHTML = schema
-      ? `<code>${name}</code>` + detail.map(column =>
-          `<span>${column.replace(/^(PK|FK)/, "<b>$1</b>")}</span>`).join("")
-      : `<small>0${i + 1}</small><strong>${name}</strong><span>${detail}</span>`;
-    chain.append(button);
+    button.dataset.note = explanation;
+    button.innerHTML = `<code>${name}</code>` + columns.map(column =>
+      `<span>${column.replace(/^(PK|FK)/, "<b>$1</b>")}</span>`).join("");
+    schema.append(button);
   });
+  return schema;
+}
+
+function bindDiagram(chain, noteId, initialIndex) {
+  const note = document.getElementById(noteId);
   const nodes = [...chain.querySelectorAll("button")];
   const lines = [...chain.querySelectorAll(".connector")];
   function select(index) {
     nodes.forEach((node, i) => {
+    node.style.setProperty("--step", i);
+    lines[i]?.style.setProperty("--step", i);
       node.setAttribute("aria-pressed", i === index);
       node.classList.toggle("related", Math.abs(i - index) === 1);
       if (i === index) node.setAttribute("aria-describedby", noteId);
       else node.removeAttribute("aria-describedby");
     });
     lines.forEach((line, i) => line.classList.toggle("linked", i === index || i === index - 1));
-    note.innerHTML = `<strong>${items[index][0]}</strong> · ${items[index][2]}`;
+    const node = nodes[index];
+    const label = node.querySelector("strong, code").textContent;
+    const heading = document.createElement("strong");
+    heading.textContent = label;
+    note.replaceChildren(heading, " · " + node.dataset.note);
   }
   nodes.forEach((node, i) => {
     node.onpointerenter = event => {
@@ -61,8 +58,7 @@ function diagram(id, items, noteId) {
     node.addEventListener("focus", () => select(i));
     node.addEventListener("click", () => select(i));
   });
-  select(schema ? 1 : 0);
-  return chain;
+  select(initialIndex);
 }
 
 // Only the two results for the same graph task share a bar chart.
@@ -154,10 +150,13 @@ function comparison() {
 }
 
 export function developer() {
-  const pipeline = diagram("pipeline", stages, "stage-note");
-  diagram("schema", tables, "table-note");
+  const pipeline = document.querySelector("#pipeline");
+  pipeline.querySelector("button:last-child").dataset.note = railResult + " " + railLimitation;
+  bindDiagram(pipeline, "stage-note", 0);
+  bindDiagram(buildSchema(), "table-note", 1);
   reveal(pipeline);
   const replay = document.querySelector("#replay");
+  replay.disabled = false;
   replay.hidden = reduced.matches;
   reduced.addEventListener("change", () => {
     replay.hidden = reduced.matches;

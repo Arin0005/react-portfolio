@@ -1,10 +1,10 @@
 import { projects } from "./content.js";
-import { modal, external } from "./ui.js";
+import { modal, external, publicHttps, attribute } from "./ui.js";
 import { reduced } from "./motion.js";
 import icons from "./icons.js";
 
 const page = document.body.dataset.page;
-export const image = (p) => `<img alt="" loading="lazy" src="assets/${p.image}">`;
+export const image = (p) => `<img alt="" loading="lazy" decoding="async" src="assets/${p.image}">`;
 export const tools = (p) => p.tools.split(",").join(" · ");
 export const url = (p) => `project.html?id=${p.id}&from=${page}`;
 
@@ -34,7 +34,8 @@ export function projectRows() {
     preview.style.setProperty("--preview-scrollbar-width", innerWidth - root.clientWidth + "px");
   }
   sizeBackground();
-  new ResizeObserver(sizeBackground).observe(root);
+  const backgroundSize = new ResizeObserver(sizeBackground);
+  backgroundSize.observe(root);
   let expanded = false;
   let hoveredAccent;
   let focusedAccent;
@@ -58,6 +59,10 @@ export function projectRows() {
     cancelClose();
     preview.hidden = true;
     previewLink = undefined;
+    if (preview.querySelector("iframe")) {
+      preview.replaceChildren();
+      previewProject = undefined;
+    }
     tint(hoveredAccent ?? focusedAccent);
     if (returnFocus) returnFocus.focus({ preventScroll: true });
   }
@@ -70,10 +75,11 @@ export function projectRows() {
     const title = previewLink.querySelector("span").getBoundingClientRect();
     preview.style.right = "";
     const right = parseFloat(getComputedStyle(preview).right);
-    const minWidth = previewProject.live ? 360 : 280;
-    const titleGap = previewProject.live ? 2 * gap : gap;
+    const hasLive = preview.classList.contains("has-live-preview");
+    const minWidth = hasLive ? 360 : 280;
+    const titleGap = hasLive ? 2 * gap : gap;
     let availableWidth = root.clientWidth - right - title.right - titleGap;
-    if (!previewProject.live) {
+    if (!hasLive) {
       // Nudge left only as far as the project title allows.
       const shift = Math.min(44, Math.max(0, availableWidth - minWidth));
       preview.style.right = right + shift + "px";
@@ -99,20 +105,22 @@ export function projectRows() {
   }
   function openPreview(project, link) {
     if (previewProject !== project) {
+      const liveUrl = publicHttps(project.live);
+      const hasLive = Boolean(liveUrl && liveUrl.origin !== location.origin);
       const description = page === "developer" ? project.method : project.summary;
       const info = `<div class="preview-info">
         <div class="preview-copy" tabindex="0">
-          ${project.live ? image(project) : ""}<h4>${project.title}</h4>
+          ${hasLive ? image(project) : ""}<h4>${project.title}</h4>
           ${previewDetails(project, description)}
         </div>
         ${previewActions(project)}
       </div>`;
-      preview.classList.toggle("has-live-preview", Boolean(project.live));
+      preview.classList.toggle("has-live-preview", hasLive);
       preview.setAttribute("role", "region");
       preview.setAttribute("aria-label", `Preview of ${project.title}`);
-      preview.innerHTML = project.live
+      preview.innerHTML = hasLive
         ? `${info}<div class="preview-live">
-          <iframe src="${project.live}" title="Live preview of ${project.title}" loading="lazy" tabindex="-1"
+          <iframe src="${attribute(liveUrl.href)}" title="Live preview of ${attribute(project.title)}" loading="lazy" tabindex="-1" referrerpolicy="no-referrer"
             sandbox="allow-scripts allow-same-origin"></iframe>
         </div>`
         : `${info}<div class="preview-image">${image(project)}</div>`;
@@ -258,6 +266,13 @@ export function projectRows() {
   window.addEventListener("resize", () => {
     sizeBackground();
     hidePreview();
+  });
+  window.addEventListener("pagehide", () => {
+    backgroundSize.disconnect();
+    hidePreview();
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) backgroundSize.observe(root);
   });
   render();
 }

@@ -88,7 +88,7 @@ export const projects = [
     accent: "#269b83",
     title: "Smart Health report analyzer",
     category: "Applied AI",
-    image: "pulse.svg",
+    image: "pulse.webp",
     tools: "Rules,MiniLM,Gemini,Colab",
     summary:
       "I prototyped a tool that explains health reports using synthetic data.",

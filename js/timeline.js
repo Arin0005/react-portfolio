@@ -1,14 +1,15 @@
 import { events } from "./content.js";
 import icons from "./icons.js";
-import { external, modal } from "./ui.js";
+import { external, modal, localAsset, attribute } from "./ui.js";
 
 function certificatePreview(path) {
-  if (!path) return "";
-  const file = path.split(/[?#]/)[0];
+  const url = localAsset(path);
+  if (!url) return "";
+  const file = url.pathname;
   if (!/\.(avif|gif|jpe?g|png|svg|webp|pdf)$/i.test(file)) return "";
   const preview = /\.pdf$/i.test(file)
-    ? `<iframe src="${path}" title="Certificate preview" loading="lazy"></iframe>`
-    : `<img src="${path}" alt="Certificate for this event" loading="lazy">`;
+    ? `<iframe src="${attribute(url.href)}" title="Certificate preview" loading="lazy"></iframe>`
+    : `<img src="${attribute(url.href)}" alt="Certificate for this event" loading="lazy">`;
   return `<details class="event-certificate"><summary>Preview certificate</summary>${preview}</details>`;
 }
 
@@ -25,11 +26,14 @@ export function timeline() {
   rail.className = "timeline";
   rail.innerHTML = `<span class="timeline-progress" aria-hidden="true"></span>
     <span class="timeline-tip" aria-hidden="true"></span>`;
+  const progressLine = rail.querySelector(".timeline-progress");
+  const progressTip = rail.querySelector(".timeline-tip");
 
   let expanded;
   const cards = events.map((event, index) => {
-    const photo = event.photo
-      ? `<img src="${event.photo}" alt="${event.photoAlt || event.title}" loading="lazy">`
+    const photoUrl = localAsset(event.photo);
+    const photo = photoUrl
+      ? `<img src="${attribute(photoUrl.href)}" alt="${attribute(event.photoAlt || event.title)}" loading="lazy">`
       : `<span class="placeholder">${icons["image-plus"]}Event photo 0${index + 1}<small>TO ADD</small></span>`;
     const card = document.createElement("button");
     card.type = "button";
@@ -89,8 +93,9 @@ export function timeline() {
     if (scrollDriven && Math.abs(track.scrollLeft - offset) > 0.5) track.scrollLeft = offset;
     if (offset !== paintedOffset) {
       paintedOffset = offset;
-      rail.style.setProperty("--timeline-progress", front / railWidth);
-      rail.style.setProperty("--timeline-tip-x", Math.min(front, railWidth - 4) + "px");
+      // Scope scroll-time style changes to the two elements that use them.
+      progressLine.style.setProperty("--timeline-progress", front / railWidth);
+      progressTip.style.setProperty("--timeline-tip-x", Math.min(front, railWidth - 4) + "px");
     }
     let reached = 0;
     for (let index = 1; index < centers.length; index++) {
