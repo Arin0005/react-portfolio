@@ -3,18 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Arin Thamke · AI Engineer</title>
-    <meta
-      name="description"
-      content="AI, data engineering and software projects by Arin Thamke, MSc Artificial Intelligence student in Dublin."
-    />
+    <title>Project Case Studies · Arin Thamke</title>
+    <meta name="description" content="Explore Arin Thamke’s case studies in AI, data engineering and software, including project methods, contributions and reported results." />
+    <meta property="og:title" content="Project Case Studies · Arin Thamke" />
+    <meta property="og:description" content="Explore Arin Thamke’s case studies in AI, data engineering and software, including project methods, contributions and reported results." />
+    <script>
+      try {
+        document.documentElement.classList.toggle("light", localStorage.getItem("portfolio-theme") === "light");
+      } catch {
+        // Keep Copper when storage is disabled.
+      }
+    </script>
     <link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/home.css" />
     <link rel="stylesheet" href="css/projects.css" />
     <link rel="stylesheet" href="css/sections.css" />
     <link rel="stylesheet" href="css/dialogs.css" />
     <link rel="stylesheet" href="css/responsive.css" />
-    <link rel="preload" href="assets/0.webp" as="image" />
+    <link rel="stylesheet" href="css/view-motion.css" />
     <script type="module" src="js/main.js"></script>
   </head>
   <body data-page="project">
@@ -32,30 +38,36 @@
         </clipPath>
       </defs>
     </svg>
+    <a class="skip-link pill" href="#main-content">Skip to content</a>
     <header></header>
-    <aside></aside>
-    <main>
+    <aside><nav aria-label="Portfolio sections"></nav></aside>
+    <main id="main-content" tabindex="-1">
       <section class="study">
         <div class="bar">
           <a class="pill" id="back" href="index.html#projects">← Back</a
-          ><button class="pill accent" id="switch">
+          ><button class="pill accent" id="switch" hidden aria-haspopup="dialog" aria-expanded="false">
             Switch project <span data-icon="chevron-down"></span>
           </button>
         </div>
-        <strong id="category"></strong>
-        <h2 id="title"></h2>
-        <div class="lead">
-          <img id="cover" alt="" />
-          <div>
-            <h4>Problem</h4>
-            <p id="problem"></p>
-            <strong id="tools"></strong>
+        <div id="case-content">
+          <strong id="category"></strong>
+          <h1 id="title" tabindex="-1">Project case studies</h1>
+          <p id="overview">Browse the portfolio’s <a href="index.html#projects">projects</a> to open a case study.</p>
+          <div id="case-details" hidden>
+            <div class="lead">
+              <img id="cover" alt="" />
+              <div>
+                <h2>Problem</h2>
+                <p id="problem"></p>
+                <strong id="tools"></strong>
+              </div>
+            </div>
+            <h2>Architecture</h2>
+            <div class="flow"></div>
+            <div id="facts"></div>
+            <div class="chips" id="links"></div>
           </div>
         </div>
-        <h4>Architecture</h4>
-        <div class="flow"></div>
-        <div id="facts"></div>
-        <div class="chips" id="links"></div>
       </section>
     </main>
     <dialog></dialog>

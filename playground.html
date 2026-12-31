@@ -4,17 +4,23 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AI Playground · Arin Thamke</title>
-    <meta
-      name="description"
-      content="AI, data engineering and software projects by Arin Thamke, MSc Artificial Intelligence student in Dublin."
-    />
+    <meta name="description" content="Follow Arin Thamke’s AI Playground, currently under development, and explore the image super-resolution and synthetic health report projects." />
+    <meta property="og:title" content="AI Playground · Arin Thamke" />
+    <meta property="og:description" content="Follow Arin Thamke’s AI Playground, currently under development, and explore the image super-resolution and synthetic health report projects." />
+    <script>
+      try {
+        document.documentElement.classList.toggle("light", localStorage.getItem("portfolio-theme") === "light");
+      } catch {
+        // Keep Copper when storage is disabled.
+      }
+    </script>
     <link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/home.css" />
     <link rel="stylesheet" href="css/projects.css" />
     <link rel="stylesheet" href="css/sections.css" />
     <link rel="stylesheet" href="css/dialogs.css" />
     <link rel="stylesheet" href="css/responsive.css" />
-    <link rel="preload" href="assets/0.webp" as="image" />
+    <link rel="stylesheet" href="css/view-motion.css" />
     <script type="module" src="js/main.js"></script>
   </head>
   <body data-page="lab">
@@ -32,20 +38,21 @@
         </clipPath>
       </defs>
     </svg>
+    <a class="skip-link pill" href="#main-content">Skip to content</a>
     <header></header>
-    <aside></aside>
-    <main>
+    <aside><nav aria-label="Portfolio sections"></nav></aside>
+    <main id="main-content" tabindex="-1">
       <section id="lab">
-        <h2>AI Playground</h2>
+        <h1 class="page-heading">AI Playground</h1>
         <div class="experiment">
           <small>Under development</small>
-          <h3>Teach it something</h3>
+          <h2 class="playground-heading">Teach it something</h2>
           <p>
             The plan is simple. Place two colours of dots on a canvas and watch
             a small neural network learn where to draw the line between them.
           </p>
         </div>
-        <h3>Explore the work behind it</h3>
+        <h2 class="playground-heading">Explore the work behind it</h2>
         <div class="chips">
           <a class="pill accent" href="project.html?id=resolution&amp;from=lab"
             >Image super resolution<span data-icon="arrow-up-right"></span></a
